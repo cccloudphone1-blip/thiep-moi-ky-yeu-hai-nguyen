@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <meta property="og:title" content="Thiệp Mời Kỷ Yếu Hải Nguyên — Thanh Xuân Rực Rỡ" />
+    <meta property="og:description" content="Bạn có một lời mời đặc biệt — mở thiệp để xem lời mời kỷ yếu của Hải Nguyên, Chủ nhật 31/1, 9h-12h." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://cccloudphone1-blip.github.io/thiep-moi-ky-yeu-hai-nguyen/cover.jpg" />
+    <title>Thiệp Mời Kỷ Yếu Hải Nguyên</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --navy:#0a1729; --navy2:#0e2138; --navy3:#122a47;
+        --gold:#d9b45b; --gold-light:#eed88f; --gold-deep:#b8912f;
+        --cream:#f8f1dc; --cream2:#fdf8ea;
+        --red:#8e1f2f; --red-deep:#6d1421;
+        --ink:#1c2a3d; --muted:#aebdd1; --line:rgba(217,180,91,.35);
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0; background:var(--navy); color:#eef2f8;
+        font-family:"Be Vietnam Pro",system-ui,sans-serif;
+        padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+        overflow-x:hidden;
+      }
+      button,[role="button"],input,textarea{font-family:inherit}
+      button{min-height:44px}
+      #stars{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden}
+      .star{position:absolute; border-radius:50%; background:var(--gold-light); animation:twinkle var(--d,3s) ease-in-out infinite; opacity:.25}
+      @keyframes twinkle{0%,100%{opacity:.12; transform:scale(.8)}50%{opacity:.95; transform:scale(1.25)}}
+      @media (prefers-reduced-motion: reduce){
+        .star{animation:none; opacity:.5}
+        html{scroll-behavior:auto}
+        *{transition:none !important; animation:none !important}
+      }
+      .wrap{position:relative; z-index:1; max-width:760px; margin:0 auto; padding:0 18px 56px}
+
+      /* ---------- Envelope stage ---------- */
+      #envelopeStage{min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:40px 18px}
+      .script{font-family:"Dancing Script",cursive; color:var(--gold-light)}
+      #envelopeStage .script{font-size:clamp(2rem,7.5vw,3.2rem); line-height:1.25; text-shadow:0 2px 24px rgba(217,180,91,.35)}
+      .from-line{margin-top:10px; color:var(--muted); font-size:.95rem; letter-spacing:.02em}
+      .from-line strong{color:#fff; font-weight:600}
+      .envelope{position:relative; width:min(420px,88vw); aspect-ratio:1.5; margin-top:38px; cursor:pointer; -webkit-tap-highlight-color:transparent}
+      .env-back{position:absolute; inset:0; background:linear-gradient(160deg,var(--cream2),#eee0ba); border-radius:10px; box-shadow:0 30px 60px rgba(0,0,0,.5)}
+      .env-letter{position:absolute; left:5%; right:5%; top:6%; bottom:8%; background:#fffdf4; border-radius:6px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; transition:transform .8s ease .35s; box-shadow:0 4px 18px rgba(0,0,0,.18); padding:10px}
+      .env-letter .l1{font-family:"Dancing Script",cursive; font-size:1.5rem; color:var(--red); line-height:1.1}
+      .env-letter .l2{font-family:"Playfair Display",serif; letter-spacing:.22em; font-size:.72rem; color:var(--ink); text-transform:uppercase}
+      .env-letter .l3{font-size:.78rem; color:#5a6a80}
+      .env-front{position:absolute; inset:0; border-radius:10px; overflow:hidden; pointer-events:none}
+      .env-front::before,.env-front::after{content:""; position:absolute; bottom:0; width:55%; height:72%; background:linear-gradient(200deg,#f3e7c6,#e7d5a4)}
+      .env-front::before{left:0; clip-path:polygon(0 0,100% 55%,100% 100%,0 100%)}
+      .env-front::after{right:0; clip-path:polygon(100% 0,0 55%,0 100%,100% 100%)}
+      .env-bottom{position:absolute; left:0; right:0; bottom:0; height:52%; background:linear-gradient(180deg,#efe1b8,#e2cd94); clip-path:polygon(0 18%,50% 78%,100% 18%,100% 100%,0 100%); pointer-events:none}
+      .flap{position:absolute; left:0; right:0; top:0; height:52%; background:linear-gradient(180deg,#f6ecd0,#e9d8a8); clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top center; transition:transform .7s ease; z-index:3; box-shadow:0 6px 14px rgba(0,0,0,.15)}
+      .envelope.open .flap{transform:rotateX(180deg); z-index:0}
+      .envelope.open .env-letter{transform:translateY(-46%)}
+      .seal{position:absolute; left:50%; top:47%; transform:translate(-50%,-50%); z-index:4; width:84px; height:84px; border-radius:50% 46% 52% 48%/48% 52% 46% 54%;
+        background:radial-gradient(circle at 35% 30%, #b03044, var(--red) 55%, var(--red-deep));
+        border:none; color:#f6d9a8; cursor:pointer; display:flex; align-items:center; justify-content:center;
+        box-shadow:0 10px 24px rgba(0,0,0,.45), inset 0 2px 6px rgba(255,255,255,.25), inset 0 -4px 8px rgba(0,0,0,.3);
+        transition:transform .3s ease, opacity .4s ease}
+      .seal:hover{transform:translate(-50%,-50%) scale(1.06)}
+      .seal span{font-family:"Playfair Display",serif; font-weight:700; font-size:1.35rem; letter-spacing:.05em; border:1.5px solid rgba(246,217,168,.65); border-radius:50%; width:60px; height:60px; display:flex; align-items:center; justify-content:center}
+      .envelope.open .seal{opacity:0; pointer-events:none; transform:translate(-50%,-50%) scale(.6)}
+      .tap-hint{margin-top:30px; color:var(--gold-light); font-size:.92rem; animation:pulse 2s ease-in-out infinite}
+      @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+      /* ---------- Invitation ---------- */
+      #invitation{display:none; padding-top:44px}
+      #invitation.show{display:block}
+      .center{text-align:center}
+      .invite-script{font-size:clamp(2.3rem,8vw,3.4rem); line-height:1.2}
+      .invite-sub{color:var(--muted); margin-top:12px; font-size:1rem; line-height:1.7}
+      .host-name{font-family:"Playfair Display",serif; font-size:clamp(2rem,8vw,3rem); letter-spacing:.14em; color:#fff; margin:14px 0 2px; text-transform:uppercase}
+      .host-name em{color:var(--gold-light); font-style:normal}
+      .gold-rule{display:flex; align-items:center; gap:12px; max-width:340px; margin:20px auto}
+      .gold-rule::before,.gold-rule::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+      .gold-rule i{width:8px; height:8px; background:var(--gold); transform:rotate(45deg); display:block}
+
+      .polaroid{background:#fff; padding:14px 14px 10px; border-radius:6px; transform:rotate(-2deg); box-shadow:0 24px 48px rgba(0,0,0,.5); max-width:400px; margin:30px auto 8px}
+      .polaroid img{width:100%; display:block; border-radius:3px; aspect-ratio:3/3.4; object-fit:cover; object-position:top center}
+      .polaroid figcaption{font-family:"Dancing Script",cursive; color:#33506e; font-size:1.45rem; text-align:center; padding:10px 4px 2px; line-height:1.25}
+      .polaroid .heart{color:var(--red); text-align:center; font-size:1rem; line-height:1}
+      .photo-note{text-align:center; color:var(--muted); font-size:.88rem; margin-top:12px}
+
+      .card{background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.02)); border:1px solid var(--line); border-radius:20px; padding:28px 24px; margin-top:34px}
+      .card h2{font-family:"Playfair Display",serif; text-align:center; font-size:1.55rem; margin:0 0 8px; color:#fff}
+      .card .lead{text-align:center; color:var(--muted); line-height:1.7; margin:0 auto; max-width:52ch}
+      .details{display:grid; gap:14px; margin-top:22px}
+      @media(min-width:560px){.details{grid-template-columns:1fr 1fr 1fr}}
+      .detail{background:rgba(10,23,41,.55); border:1px solid rgba(217,180,91,.22); border-radius:14px; padding:16px 14px; text-align:center}
+      .detail .k{font-size:.75rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); font-weight:600}
+      .detail .v{margin-top:7px; font-weight:600; color:#fff; line-height:1.5; font-size:.98rem}
+      .countdown{text-align:center; margin-top:20px; color:var(--gold-light); font-family:"Dancing Script",cursive; font-size:1.6rem}
+
+      .two{display:grid; gap:16px; margin-top:16px}
+      @media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
+      .mini h3{font-family:"Playfair Display",serif; color:var(--gold-light); font-size:1.15rem; margin:0 0 12px; text-align:left}
+      .mini ul{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+      .mini li{display:flex; gap:10px; line-height:1.6; color:#dbe4f0; font-size:.95rem}
+      .mini li::before{content:"✦"; color:var(--gold); flex:none}
+
+      /* RSVP */
+      .choice-row{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:22px}
+      @media(max-width:480px){.choice-row{grid-template-columns:1fr}}
+      .choice{border:1.5px solid var(--line); background:rgba(10,23,41,.5); color:#fff; border-radius:14px; padding:14px 10px; font-weight:600; font-size:1rem; cursor:pointer; transition:all .2s ease}
+      .choice.selected{background:linear-gradient(160deg,var(--gold-light),var(--gold-deep)); color:#231a05; border-color:var(--gold)}
+      .field{margin-top:14px}
+      .field input,.field textarea{width:100%; background:rgba(6,15,28,.65); border:1px solid rgba(217,180,91,.3); border-radius:12px; color:#fff; padding:14px 16px; font-size:1rem; outline:none}
+      .field input:focus,.field textarea:focus{border-color:var(--gold)}
+      .field textarea{resize:vertical; min-height:76px}
+      .field input::placeholder,.field textarea::placeholder{color:#7e8ea6}
+      .err{display:none; color:#ff9d9d; font-size:.88rem; margin-top:8px}
+      .err.show{display:block}
+      .submit-btn{width:100%; margin-top:18px; border:none; border-radius:14px; padding:16px; font-size:1.05rem; font-weight:700; cursor:pointer; background:linear-gradient(160deg,var(--gold-light),var(--gold-deep)); color:#231a05; transition:transform .15s ease}
+      .submit-btn:active{transform:scale(.98)}
+      #rsvpDone{display:none; text-align:center; padding:10px 4px}
+      #rsvpDone .big{font-family:"Dancing Script",cursive; color:var(--gold-light); font-size:clamp(1.9rem,7vw,2.6rem); line-height:1.25}
+      #rsvpDone p{color:#dbe4f0; line-height:1.75; max-width:50ch; margin:12px auto 0}
+      #rsvpDone .wish-show{margin:16px auto 0; max-width:46ch; font-style:italic; color:var(--gold-light); background:rgba(217,180,91,.08); border:1px solid rgba(217,180,91,.25); border-radius:12px; padding:12px 16px; line-height:1.6}
+
+      .thanks{margin-top:48px; text-align:center}
+      .thanks .script{font-size:clamp(1.8rem,6.5vw,2.5rem); line-height:1.3}
+      .thanks p{color:var(--muted); line-height:1.75; max-width:48ch; margin:12px auto 0}
+      .ghost-btn{margin-top:24px; background:transparent; border:1.5px solid var(--gold); color:var(--gold-light); border-radius:999px; padding:12px 28px; font-weight:600; font-size:1rem; cursor:pointer}
+      .burst{position:fixed; width:6px; height:6px; border-radius:50%; background:var(--gold-light); pointer-events:none; z-index:50}
+    </style>
+  </head>
+  <body>
+    <div id="stars" aria-hidden="true"></div>
+
+    <!-- ======= PHONG BÌ ======= -->
+    <section id="envelopeStage">
+      <div class="script">Bạn có một lời mời đặc biệt</div>
+      <p class="from-line">Từ <strong>Hải Nguyên</strong> — gửi tới người bạn thân thương</p>
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Mở thiệp mời kỷ yếu của Hải Nguyên">
+        <div class="env-back"></div>
+        <div class="env-letter">
+          <div class="l1">Thiệp mời kỷ yếu</div>
+          <div class="l2">Hải Nguyên</div>
+          <div class="l3">Chủ nhật 31/1/2027 · 9h – 12h</div>
+        </div>
+        <div class="env-front"></div>
+        <div class="env-bottom"></div>
+        <div class="flap"></div>
+        <button class="seal" id="sealBtn" aria-label="Mở thiệp"><span>HN</span></button>
+      </div>
+      <p class="tap-hint">Chạm vào con dấu sáp để mở thiệp nhé</p>
+    </section>
+
+    <!-- ======= NỘI DUNG THIỆP ======= -->
+    <main class="wrap" id="invitation">
+      <div class="center">
+        <div class="script invite-script">Thiệp mời kỷ yếu</div>
+        <p class="invite-sub">Trân trọng mời bạn tới dự buổi chụp kỷ yếu của</p>
+        <h1 class="host-name">Hải <em>Nguyên</em></h1>
+        <div class="gold-rule"><i></i></div>
+        <p class="invite-sub" style="max-width:54ch;margin:0 auto">
+          Thanh xuân của mỗi người đều có những người bạn không thể quên — có bạn quen từ những
+          năm cấp 2, có bạn đồng hành những năm gần đây. Tớ muốn mời tất cả các bạn tới chung vui
+          trong buổi chụp kỷ yếu này, để chúng ta có với nhau một bộ ảnh thật đẹp trước khi mỗi
+          người bước sang một chặng đường mới.
+        </p>
+      </div>
+
+      <figure style="margin:0">
+        <div class="polaroid">
+          <img src="data:image/jpeg;base64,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" alt="Ảnh của Hải Nguyên hồi nhỏ với sticker tai thỏ hồng" />
+          <figcaption>thanh xuân này, có nhau là đẹp nhất</figcaption>
+          <div class="heart">♥</div>
+        </div>
+        <div class="photo-note">Ảnh của Hải Nguyên — người gửi tấm thiệp này tới bạn</div>
+      </figure>
+
+      <section class="card">
+        <h2>Thời gian &amp; địa điểm</h2>
+        <p class="lead">Hẹn gặp bạn vào buổi sáng Chủ nhật cuối tháng 1 nhé — tới sớm một chút để chúng ta kịp chụp lúc nắng đẹp nhất.</p>
+        <div class="details">
+          <div class="detail"><div class="k">Ngày</div><div class="v">Chủ nhật<br />31/1/2027</div></div>
+          <div class="detail"><div class="k">Thời gian</div><div class="v">9h – 12h<br />buổi sáng</div></div>
+          <div class="detail"><div class="k">Địa điểm</div><div class="v">Sân trường THPT Hàm Rồng — phân hiệu Nguyễn Trãi</div></div>
+        </div>
+        <div class="countdown" id="countdown"></div>
+      </section>
+
+      <div class="two">
+        <section class="card mini" style="margin-top:0">
+          <h3>Trang phục gợi ý</h3>
+          <ul>
+            <li>Ưu tiên đồ sáng màu hoặc pastel: trắng, kem, be, xanh nhạt… lên ảnh rất xinh và hợp với mọi người.</li>
+            <li>Bạn cấp 2 hay cấp 3 đều mặc thoải mái theo phong cách của mình, miễn gọn gàng là được.</li>
+            <li>Tránh họa tiết quá rối và logo chữ lớn để ảnh nhìn đồng đều, đẹp lâu dài.</li>
+            <li>Giày sạch, dễ đi vì chúng ta sẽ di chuyển chụp ở nhiều góc sân trường.</li>
+          </ul>
+        </section>
+        <section class="card mini" style="margin-top:0">
+          <h3>Nhớ mang theo</h3>
+          <ul>
+            <li>Điện thoại sạc đầy pin để chụp ảnh hậu trường và lưu lại khoảnh khắc cùng nhau.</li>
+            <li>Nước uống và một chút đồ ăn nhẹ, buổi chụp kéo dài cả buổi sáng đấy.</li>
+            <li>Gương nhỏ, son hoặc giấy thấm dầu nếu bạn muốn tút tát nhanh trước mỗi set ảnh.</li>
+            <li>Một tâm trạng thật vui — phần còn lại cứ để tớ và thợ ảnh lo nhé.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="card" id="rsvpCard">
+        <div id="rsvpBox">
+          <h2>Bạn có đến không?</h2>
+          <p class="lead">Xác nhận ngay trong thiệp này nhé — chọn sẽ đến / không đến được, nếu đến thì cho tớ xin tên và lời chúc (nếu muốn), rồi bấm Gửi là xong.</p>
+          <div class="choice-row" role="group" aria-label="Chọn tham dự hay không">
+            <button type="button" class="choice selected" id="btnYes">Chắc chắn tớ sẽ đến</button>
+            <button type="button" class="choice" id="btnNo">Không đến được</button>
+          </div>
+          <div id="attendFields">
+            <div class="field">
+              <input type="text" id="guestName" maxlength="40" placeholder="Tên của bạn *" autocomplete="name" />
+              <div class="err" id="nameErr">Bạn cho tớ xin tên nhé, để tớ còn điểm danh và chuẩn bị chỗ cho bạn.</div>
+            </div>
+            <div class="field">
+              <textarea id="guestWish" maxlength="200" placeholder="Lời chúc / lời nhắn (không bắt buộc)"></textarea>
+            </div>
+          </div>
+          <button type="button" class="submit-btn" id="submitBtn">Gửi xác nhận</button>
+        </div>
+        <div id="rsvpDone" role="status"></div>
+      </section>
+
+      <div class="thanks">
+        <div class="script">Cảm ơn vì đã là một phần thanh xuân của tớ!</div>
+        <p>Dù mai này mỗi người một nơi, mong rằng mỗi lần mở lại tấm thiệp này, chúng ta đều mỉm cười nhớ về nhau.</p>
+        <button class="ghost-btn" id="backBtn">Xem lại phong bì</button>
+      </div>
+    </main>
+
+    <script>
+      // Twinkling gold stars
+      (function(){
+        var box = document.getElementById('stars');
+        for (var i = 0; i < 90; i++) {
+          var s = document.createElement('span');
+          s.className = 'star';
+          var size = (Math.random() * 2.4 + 1).toFixed(1);
+          s.style.width = size + 'px'; s.style.height = size + 'px';
+          s.style.left = (Math.random() * 100) + '%';
+          s.style.top = (Math.random() * 100) + '%';
+          s.style.setProperty('--d', (Math.random() * 3 + 2).toFixed(1) + 's');
+          s.style.animationDelay = (Math.random() * 3).toFixed(1) + 's';
+          box.appendChild(s);
+        }
+      })();
+
+      // Countdown to 31 Jan 2027, 09:00 (Vietnam time, UTC+7)
+      (function(){
+        var target = new Date('2027-01-31T09:00:00+07:00').getTime();
+        var el = document.getElementById('countdown');
+        var days = Math.ceil((target - Date.now()) / 86400000);
+        if (days > 1) el.textContent = 'Còn ' + days + ' ngày nữa là tới buổi chụp rồi…';
+        else if (days === 1) el.textContent = 'Ngày mai là buổi chụp rồi, hẹn gặp bạn nhé!';
+        else if (days === 0) el.textContent = 'Hôm nay là buổi chụp kỷ yếu — hẹn gặp bạn nhé!';
+      })();
+
+      // Open envelope
+      var opened = false;
+      function openEnvelope(){
+        if (opened) return; opened = true;
+        var env = document.getElementById('envelope');
+        env.classList.add('open');
+        burst();
+        setTimeout(function(){
+          document.getElementById('envelopeStage').style.display = 'none';
+          var inv = document.getElementById('invitation');
+          inv.classList.add('show');
+          window.scrollTo(0, 0);
+        }, 1250);
+      }
+      document.getElementById('envelope').addEventListener('click', openEnvelope);
+      document.getElementById('envelope').addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnvelope(); }
+      });
+      document.getElementById('backBtn').addEventListener('click', function(){
+        document.getElementById('invitation').classList.remove('show');
+        var st = document.getElementById('envelopeStage');
+        st.style.display = 'flex';
+        window.scrollTo(0, 0);
+      });
+
+      function burst(){
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+        for (var i = 0; i < 26; i++) {
+          var p = document.createElement('span');
+          p.className = 'burst';
+          p.style.left = cx + 'px'; p.style.top = cy + 'px';
+          document.body.appendChild(p);
+          var ang = Math.random() * Math.PI * 2, dist = 90 + Math.random() * 170;
+          p.animate([
+            { transform: 'translate(0,0)', opacity: 1 },
+            { transform: 'translate(' + (Math.cos(ang) * dist) + 'px,' + (Math.sin(ang) * dist) + 'px)', opacity: 0 }
+          ], { duration: 900 + Math.random() * 500, easing: 'cubic-bezier(.2,.8,.3,1)' });
+          setTimeout(function(el){ el.remove(); }, 1500, p);
+        }
+      }
+
+      // RSVP logic
+      var attending = true;
+      var btnYes = document.getElementById('btnYes');
+      var btnNo = document.getElementById('btnNo');
+      var fields = document.getElementById('attendFields');
+      var submitBtn = document.getElementById('submitBtn');
+      var nameInput = document.getElementById('guestName');
+      var wishInput = document.getElementById('guestWish');
+      var nameErr = document.getElementById('nameErr');
+
+      function setAttending(v){
+        attending = v;
+        btnYes.classList.toggle('selected', v);
+        btnNo.classList.toggle('selected', !v);
+        fields.style.display = v ? 'block' : 'none';
+        submitBtn.textContent = v ? 'Gửi xác nhận' : 'Gửi luôn nhé';
+        nameErr.classList.remove('show');
+      }
+      btnYes.addEventListener('click', function(){ setAttending(true); });
+      btnNo.addEventListener('click', function(){ setAttending(false); });
+
+      function esc(s){
+        return s.replace(/[&<>"']/g, function(c){
+          return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+        });
+      }
+
+      var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdZ5TdVdUCDyrj5Sa8BAEzxyAl6yLruC6JQRcYGI_xz2e1Gag/formResponse';
+
+      function sendToGoogleForm(name, choice, wish){
+        var data = new URLSearchParams();
+        data.append('entry.1072160540', name);
+        data.append('entry.1686549380', choice);
+        data.append('entry.251297261', wish);
+        // Silent background submit: no Google UI, no sign-in prompt, no page change.
+        fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: data }).catch(function(){});
+      }
+
+      submitBtn.addEventListener('click', function(){
+        var done = document.getElementById('rsvpDone');
+        var html = '';
+        if (attending) {
+          var name = nameInput.value.trim();
+          if (!name) { nameErr.classList.add('show'); nameInput.focus(); return; }
+          var wish = wishInput.value.trim();
+          sendToGoogleForm(name, 'Chắc chắn tớ sẽ đến', wish);
+          html = '<div class="big">Hẹn gặp bạn nhé, ' + esc(name) + '!</div>' +
+            '<p>Đã ghi nhận bạn sẽ đến buổi kỷ yếu sáng Chủ nhật 31/1/2027, 9h – 12h tại sân trường THPT Hàm Rồng — phân hiệu Nguyễn Trãi. Cảm ơn bạn nhiều lắm!</p>' +
+            (wish ? '<div class="wish-show">“' + esc(wish) + '”</div>' : '');
+        } else {
+          sendToGoogleForm('Không ghi tên', 'Không đến được', '');
+          html = '<div class="big">Cảm ơn bạn đã phản hồi nhé!</div>' +
+            '<p>Tiếc là bạn không đến được buổi kỷ yếu sáng Chủ nhật 31/1/2027. Không sao cả — tớ sẽ gửi bạn xem ảnh sau buổi chụp, hẹn gặp bạn ở một dịp gần nhất nhé!</p>';
+        }
+        // Hide the whole question block (heading + form); only the confirmation remains.
+        document.getElementById('rsvpBox').style.display = 'none';
+        done.innerHTML = html;
+        done.style.display = 'block';
+        done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    </script>
+  </body>
+</html>
