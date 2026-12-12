@@ -126,6 +126,21 @@
       #rsvpDone p{color:#dbe4f0; line-height:1.75; max-width:50ch; margin:12px auto 0}
       #rsvpDone .wish-show{margin:16px auto 0; max-width:46ch; font-style:italic; color:var(--gold-light); background:rgba(217,180,91,.08); border:1px solid rgba(217,180,91,.25); border-radius:12px; padding:12px 16px; line-height:1.6}
 
+      /* Attendee list */
+      .att-stats{display:flex; gap:12px; justify-content:center; margin-top:20px; flex-wrap:wrap}
+      .att-stat{background:rgba(10,23,41,.55); border:1px solid rgba(217,180,91,.22); border-radius:14px; padding:12px 20px; text-align:center; min-width:132px}
+      .att-stat .n{font-family:"Playfair Display",serif; font-size:1.55rem; color:var(--gold-light); font-weight:700; line-height:1.1}
+      .att-stat .t{font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:4px}
+      .att-scroll{margin-top:18px; max-height:220px; overflow-y:auto; -webkit-overflow-scrolling:touch; border:1px solid rgba(217,180,91,.22); border-radius:14px; background:rgba(10,23,41,.45); padding:4px 16px; scrollbar-width:thin; scrollbar-color:var(--gold-deep) transparent}
+      .att-scroll::-webkit-scrollbar{width:6px}
+      .att-scroll::-webkit-scrollbar-thumb{background:var(--gold-deep); border-radius:3px}
+      .att-item{padding:11px 2px; border-bottom:1px solid rgba(217,180,91,.14)}
+      .att-item:last-child{border-bottom:none}
+      .att-item .nm{font-weight:600; color:#fff}
+      .att-item .nm::before{content:"✦ "; color:var(--gold)}
+      .att-item .ws{color:var(--gold-light); font-style:italic; font-size:.9rem; margin-top:3px; line-height:1.55}
+      .att-empty{text-align:center; color:var(--muted); padding:18px 6px; line-height:1.65}
+
       .thanks{margin-top:48px; text-align:center}
       .thanks .script{font-size:clamp(1.8rem,6.5vw,2.5rem); line-height:1.3}
       .thanks p{color:var(--muted); line-height:1.75; max-width:48ch; margin:12px auto 0}
@@ -231,6 +246,16 @@
           <button type="button" class="submit-btn" id="submitBtn">Gửi xác nhận</button>
         </div>
         <div id="rsvpDone" role="status"></div>
+      </section>
+
+      <section class="card" id="attendeesCard" style="display:none">
+        <h2>Danh sách tham dự</h2>
+        <p class="lead">Những người bạn đã xác nhận sẽ đến chung vui cùng Hải Nguyên trong buổi chụp kỷ yếu.</p>
+        <div class="att-stats">
+          <div class="att-stat"><div class="n" id="attYesCount">0</div><div class="t">Sẽ đến</div></div>
+          <div class="att-stat"><div class="n" id="attNoCount">0</div><div class="t">Không đến được</div></div>
+        </div>
+        <div class="att-scroll" id="attList"></div>
       </section>
 
       <div class="thanks">
@@ -369,6 +394,52 @@
         done.style.display = 'block';
         done.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
+
+      // Attendee list: loaded live from attendees.json (synced from the Google Form).
+      // No names are baked into this page; on any load error the section stays hidden.
+      (function(){
+        var card = document.getElementById('attendeesCard');
+        fetch('attendees.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function(r){ if (!r.ok) throw new Error('attendees'); return r.json(); })
+          .then(function(data){
+            var yes = [], noCount = 0;
+            function addYes(name, wish){
+              name = (name == null ? '' : String(name)).trim();
+              if (name) yes.push({ name: name, wish: (wish == null ? '' : String(wish)).trim() });
+            }
+            if (Array.isArray(data)) {
+              data.forEach(function(it){
+                if (!it || typeof it !== 'object') return;
+                var name = it.name != null ? it.name : it['Tên của bạn'];
+                var choice = it.choice != null ? it.choice : (it.attendance != null ? it.attendance : it['Bạn có đến không?']);
+                var wish = it.wish != null ? it.wish : it.message;
+                if (String(choice || '').indexOf('Không đến') !== -1) noCount++;
+                else addYes(name, wish);
+              });
+            } else if (data && typeof data === 'object') {
+              var ya = data.attending || data.yes || [];
+              var na = data.notAttending != null ? data.notAttending : (data.no != null ? data.no : 0);
+              if (Array.isArray(ya)) ya.forEach(function(it){
+                if (typeof it === 'string') addYes(it, '');
+                else if (it && typeof it === 'object') addYes(it.name, it.wish);
+              });
+              noCount = Array.isArray(na) ? na.length : (parseInt(na, 10) || 0);
+            }
+            document.getElementById('attYesCount').textContent = yes.length;
+            document.getElementById('attNoCount').textContent = noCount;
+            var list = document.getElementById('attList');
+            if (!yes.length) {
+              list.innerHTML = '<div class="att-empty">Chưa có ai xác nhận sẽ đến — hãy là người đầu tiên xác nhận ở mục phía trên nhé!</div>';
+            } else {
+              list.innerHTML = yes.map(function(p){
+                return '<div class="att-item"><div class="nm">' + esc(p.name) + '</div>' +
+                  (p.wish ? '<div class="ws">“' + esc(p.wish) + '”</div>' : '') + '</div>';
+              }).join('');
+            }
+            card.style.display = 'block';
+          })
+          .catch(function(){ card.style.display = 'none'; });
+      })();
     </script>
   </body>
 </html>
