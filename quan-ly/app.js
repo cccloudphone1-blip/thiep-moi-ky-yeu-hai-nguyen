@@ -6,7 +6,12 @@ const statuses={wait:'Chờ trả lời',yes:'Sẽ đến',no:'Không đến'};
 const initial='Chào {ten}! Sáng Chủ nhật 31/1, tớ chụp kỷ yếu từ 9h đến 12h ở trường THPT Hàm Rồng, phân hiệu Nguyễn Trãi. Bạn ghé chơi và chụp với tớ một tấm nhé!\n\nThiệp của bạn đây 💌\n{link}\n— Hải Nguyên';
 let data={guests:[],message:initial,stamp:''},tm;
 try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
-const url=g=>base+'#'+new URLSearchParams({ten:g.name,id:g.id}),message=g=>data.message.replace(/\{(ten|link)\}/g,(_,k)=>k==='ten'?g.name:url(g));
+function inviteToken(guest) {
+  const bytes = new TextEncoder().encode(JSON.stringify([guest.id, guest.name]));
+  return 'i-' + btoa(String.fromCharCode(...bytes))
+    .replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+}
+const url=g=>base+'#'+inviteToken(g),message=g=>data.message.replace(/\{(ten|link)\}/g,(_,k)=>k==='ten'?g.name:url(g));
 $('#home').href=base;
 function toast(t){$('#toast').textContent=t;clearTimeout(tm);tm=setTimeout(()=>$('#toast').textContent='',3800)}
 function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{$('#local').textContent='Không lưu được trên trình duyệt. Hãy tải bản sao trước khi đóng trang.';$('#local').className='error'}render()}

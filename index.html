@@ -451,7 +451,9 @@ h1{color:#fffcf3}h1 em{background-image:linear-gradient(100deg,#88d7be,#f3ffff,#
   margin: 0;
   padding: .4em .68em;
   color: #dafbed;
-  background: #092522ed;
+  background: #09252294;
+  backdrop-filter: blur(5px);
+  text-shadow: 0 1px 4px #0018;
   border: 1px solid currentColor;
   border-radius: 12px;
   font: 600 clamp(18px, 4.6vw, 27px)/1.26 'Playfair Display', Georgia, serif;
@@ -633,12 +635,33 @@ function draw(t){
 resize();addEventListener('resize',resize);reduced.addEventListener('change',resize);
 const config=JSON.parse(q('#setup').textContent);
 const tidy=v=>String(v||'').normalize('NFC').trim().replace(/\s+/g,' ').slice(0,40);
-const params=new URLSearchParams(location.hash.slice(1)),demo=params.get('preview')==='1';
+const fragment=location.hash.slice(1);
+// A different invitation on the same page starts a new RSVP session.
+window.addEventListener('hashchange', () => window.location.reload());
+const params=new URLSearchParams(fragment);
+const compactLink=/^([^&=]+)~([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})(?:&preview=1)?$/.exec(fragment);
+if(compactLink){
+ try{
+  params.set('ten',decodeURIComponent(compactLink[1]));
+  params.set('id',compactLink[2]);
+ }catch{}
+}
+const encodedLink=/^i-([A-Za-z0-9_-]{1,512})(?:&preview=1)?$/.exec(fragment);
+if(encodedLink){
+ try{
+  const binary=atob(encodedLink[1].replaceAll('-','+').replaceAll('_','/'));
+  const [id,name]=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(binary,c=>c.charCodeAt(0))));
+  if(/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(id) && typeof name==='string'){
+   params.set('ten',name);
+   params.set('id',id);
+  }
+ }catch{}
+}
+const demo=params.get('preview')==='1';
 if(demo){q('#rsvpSubmit').textContent='Xem thử phản hồi';q('#rsvpHead p').textContent='Đang xem thử. Không gửi dữ liệu đến Google Forms.'}
-const guest=tidy(new URLSearchParams(location.hash.slice(1)).get('ten')||config.name);
+const guest=tidy(params.get('ten')||config.name);
 if(guest){
  q('.hero-recipient').textContent='Gửi '+guest;
- q('.controls p').textContent='Gửi '+guest+' ♡';
  q('#rsvpName').value=guest;
 }
 const audio=q('#audio');
