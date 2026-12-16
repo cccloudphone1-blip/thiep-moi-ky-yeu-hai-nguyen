@@ -662,6 +662,7 @@ if(demo){q('#rsvpSubmit').textContent='Xem thử phản hồi';q('#rsvpHead p').
 const guest=tidy(params.get('ten')||config.name);
 if(guest){
  q('.hero-recipient').textContent='Gửi '+guest;
+ q('.controls p').textContent='Gửi '+guest+' ♡';
  q('#rsvpName').value=guest;
 }
 const audio=q('#audio');
