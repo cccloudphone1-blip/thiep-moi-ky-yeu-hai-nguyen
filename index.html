@@ -442,6 +442,24 @@ h1{color:#fffcf3}h1 em{background-image:linear-gradient(100deg,#88d7be,#f3ffff,#
              linear-gradient(transparent 34%,#03201df7);
 }
 .polaroid{background:#f9f3e5}
+.hero-recipient {
+  position: absolute;
+  top: clamp(18px, 4vw, 30px);
+  right: clamp(18px, 4vw, 30px);
+  z-index: 4;
+  max-width: 53%;
+  margin: 0;
+  padding: .4em .68em;
+  color: #dafbed;
+  background: #092522ed;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+  font: 600 clamp(18px, 4.6vw, 27px)/1.26 'Playfair Display', Georgia, serif;
+  text-align: right;
+  overflow-wrap: anywhere;
+  box-shadow: 0 3px 12px #0003;
+}
+.hero.arriving .hero-recipient { visibility: hidden; }
 </style><meta property="og:title" content="Thiệp Mời Kỷ Yếu Hải Nguyên"><meta property="og:description" content="Bạn có một lời mời đặc biệt — Chủ nhật 31/1/2027, 9h–12h, sân trường THPT Hàm Rồng — phân hiệu Nguyễn Trãi, 38 Lê Hoàn, phường Hạc Thành"><meta property="og:type" content="website"><meta property="og:image" content="https://cccloudphone1-blip.github.io/thiep-moi-ky-yeu-hai-nguyen/portrait.png"></head><body>
 <canvas id="sky" aria-hidden="true"></canvas><div class="halo"></div>
 <script type="application/json" id="setup">{"name":"","names":[],"track":""}</script>
@@ -461,6 +479,7 @@ h1{color:#fffcf3}h1 em{background-image:linear-gradient(100deg,#88d7be,#f3ffff,#
 <section id="stage-invite" aria-label="Nội dung thiệp mời kỷ yếu">
         <article class="card">
           <div class="hero" tabindex="-1">
+            <p class="hero-recipient">Gửi bạn</p>
             <div class="film left" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <img src="portrait.png" alt="Hải Nguyên chụp ảnh trước gương" />
             <div class="film right" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -473,7 +492,6 @@ h1{color:#fffcf3}h1 em{background-image:linear-gradient(100deg,#88d7be,#f3ffff,#
 
           <div class="body-pad">
             <div class="invite-to">
-              <p class="small">GỬI BẠN</p>
               <h2>Cho tớ xin một tấm ảnh<br/>chung với bạn nhé!</h2>
             </div>
 
@@ -619,7 +637,7 @@ const params=new URLSearchParams(location.hash.slice(1)),demo=params.get('previe
 if(demo){q('#rsvpSubmit').textContent='Xem thử phản hồi';q('#rsvpHead p').textContent='Đang xem thử. Không gửi dữ liệu đến Google Forms.'}
 const guest=tidy(new URLSearchParams(location.hash.slice(1)).get('ten')||config.name);
 if(guest){
- q('.small').textContent='Gửi '+guest;
+ q('.hero-recipient').textContent='Gửi '+guest;
  q('.controls p').textContent='Gửi '+guest+' ♡';
  q('#rsvpName').value=guest;
 }
